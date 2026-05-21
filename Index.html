@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manifest × O'Reilly | Enterprise Learning Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --near:#111;
+  --dark:#1c1c1c;
+  --mid:#272727;
+  --border:#303030;
+  --white:#ffffff;
+  --off:#f0ede8;
+  --muted:rgba(255,255,255,.58);
+  --faint:rgba(255,255,255,.28);
+  --vfaint:rgba(255,255,255,.09);
+  /* Manifest red + gold from their identity */
+  --red:#e8412a;
+  --gold:#f2c14e;
+  --red-faint:rgba(232,65,42,.12);
+  --gold-faint:rgba(242,193,78,.12);
+  /* O'Reilly signature red */
+  --or:#d42b2b;
+  --or-faint:rgba(212,43,43,.12);
+  --font-cond:'Barlow Condensed',sans-serif;
+  --font:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(10,10,10,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  height:60px;display:flex;align-items:center;
+}
+.nav-inner{
+  max-width:1200px;width:100%;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;gap:0;
+}
+.nav-brand{
+  font-family:var(--font-cond);font-size:16px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--white);text-decoration:none;flex-shrink:0;margin-right:40px;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-brand .sep{color:var(--faint);font-weight:300;font-size:18px;margin:0 2px}
+.nav-brand .m{color:var(--red)}
+.nav-brand .o{color:var(--or)}
+.nav-links{display:flex;align-items:center;gap:0;flex:1}
+.nav-links a{
+  font-family:var(--font-cond);font-size:13px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--faint);text-decoration:none;
+  padding:0 16px;height:60px;display:flex;align-items:center;
+  border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav-links a:hover{color:var(--white);border-color:var(--red)}
+.nav-cta{
+  margin-left:auto;
+  font-family:var(--font-cond);font-size:13px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);background:var(--red);
+  padding:9px 22px;border-radius:2px;text-decoration:none;
+  transition:background .2s,transform .15s;white-space:nowrap;
+}
+.nav-cta:hover{background:#c93520;transform:translateY(-1px)}
+
+/* ── MARQUEE (book covers) ── */
+.marquee-section{
+  background:var(--near);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;padding:0;
+}
+.marquee-row{
+  display:flex;gap:8px;padding:10px 0;
+  width:max-content;
+  animation:scroll-left 35s linear infinite;
+}
+.marquee-row:nth-child(2){animation:scroll-left 42s linear infinite reverse}
+.marquee-row:nth-child(3){animation:scroll-left 28s linear infinite}
+@keyframes scroll-left{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.marquee-row img{
+  width:72px;height:96px;object-fit:cover;
+  border-radius:2px;opacity:.7;
+  flex-shrink:0;
+  filter:saturate(.7);
+  transition:opacity .2s;
+}
+.marquee-row img:hover{opacity:1;filter:saturate(1)}
+.marquee-label{
+  text-align:center;
+  font-family:var(--font-cond);font-size:11px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--faint);padding:8px 0 4px;
+}
+
+/* ── HERO ── */
+.hero{
+  max-width:1200px;margin:0 auto;padding:80px 32px 72px;
+  display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:start;
+}
+.hero-pre{
+  font-family:var(--font-cond);font-size:12px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-pre::after{content:'';flex:1;height:1px;background:var(--border);max-width:60px}
+h1.hero-h{
+  font-family:var(--font-cond);font-size:clamp(48px,6vw,80px);
+  font-weight:900;line-height:.96;letter-spacing:-.01em;
+  text-transform:uppercase;color:var(--white);margin-bottom:28px;
+}
+h1.hero-h em{font-style:italic;color:var(--gold);font-weight:700}
+.hero-body{
+  font-size:17px;color:var(--muted);line-height:1.72;
+  font-weight:300;margin-bottom:36px;max-width:560px;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+.btn-r{
+  font-family:var(--font-cond);font-size:14px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);background:var(--red);
+  padding:13px 26px;border-radius:2px;text-decoration:none;
+  transition:background .2s,transform .15s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-r:hover{background:#c93520;transform:translateY(-1px)}
+.btn-g{
+  font-family:var(--font-cond);font-size:14px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);background:transparent;
+  padding:12px 26px;border-radius:2px;text-decoration:none;
+  border:1.5px solid var(--border);
+  transition:border-color .2s,background .2s;
+}
+.btn-g:hover{border-color:rgba(255,255,255,.35);background:var(--vfaint)}
+/* Stats sidebar */
+.hero-stats{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.stat-item{
+  padding:22px 24px;border-bottom:1px solid var(--border);
+  position:relative;
+}
+.stat-item:last-child{border-bottom:none}
+.stat-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--red);transform:scaleY(0);transform-origin:top;
+  transition:transform .3s;
+}
+.stat-item:hover::before{transform:scaleY(1)}
+.stat-num{
+  font-family:var(--font-cond);font-size:40px;font-weight:900;
+  color:var(--white);line-height:1;letter-spacing:-.02em;
+}
+.stat-num em{color:var(--red);font-style:normal}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px;font-weight:300}
+
+/* ── SECTION SHARED ── */
+.section-wrap{border-top:1px solid var(--border)}
+.section-inner{max-width:1200px;margin:0 auto;padding:72px 32px}
+.section-kicker{
+  font-family:var(--font-cond);font-size:11px;font-weight:800;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);margin-bottom:12px;display:block;
+}
+h2.section-h{
+  font-family:var(--font-cond);font-size:clamp(32px,4vw,52px);
+  font-weight:900;text-transform:uppercase;letter-spacing:-.01em;
+  color:var(--white);line-height:1;margin-bottom:12px;
+}
+.section-sub{font-size:16px;color:var(--muted);max-width:580px;font-weight:300;line-height:1.7;margin-bottom:48px}
+
+/* ── LEADERSHIP QUOTES ── */
+.quotes-grid{display:flex;flex-direction:column;gap:0}
+.quote-card{
+  border:1px solid var(--border);
+  border-radius:2px;padding:40px;
+  margin-bottom:16px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s;
+}
+.quote-card:hover{border-color:rgba(255,255,255,.2)}
+.quote-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.quote-card:hover::before{transform:scaleX(1)}
+.quote-mark{
+  font-family:var(--font-cond);font-size:72px;line-height:.7;
+  color:var(--red);opacity:.4;margin-bottom:16px;display:block;
+}
+.quote-text{
+  font-size:18px;font-style:italic;font-weight:300;
+  color:var(--white);line-height:1.65;margin-bottom:28px;
+  max-width:680px;
+}
+.quote-author{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.quote-avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-cond);font-size:15px;font-weight:800;
+  color:var(--white);flex-shrink:0;
+}
+.quote-name{font-family:var(--font-cond);font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--white)}
+.quote-role{font-size:13px;color:var(--muted);margin-top:2px}
+.quote-orlink{
+  background:rgba(212,43,43,.1);border:1px solid rgba(212,43,43,.25);
+  border-radius:2px;padding:14px 18px;
+  font-size:14px;color:var(--muted);line-height:1.6;
+}
+.quote-orlink strong{color:var(--or);font-weight:600}
+
+/* ── WHY SECTION ── */
+.why-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:2px;overflow:hidden;
+  margin-bottom:48px;
+}
+.why-stat{
+  background:var(--near);padding:32px 28px;
+  position:relative;
+}
+.why-stat::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.why-stat:hover::after{transform:scaleX(1)}
+.why-num{
+  font-family:var(--font-cond);font-size:42px;font-weight:900;
+  color:var(--white);line-height:1;letter-spacing:-.02em;margin-bottom:6px;
+}
+.why-num em{color:var(--red);font-style:normal}
+.why-lbl{font-size:13px;color:var(--muted);line-height:1.55;font-weight:300}
+.why-bullets{display:flex;flex-direction:column;gap:0}
+.why-bullet{
+  padding:22px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;gap:20px;align-items:flex-start;
+}
+.why-bullet:last-child{border-bottom:none}
+.why-num-sm{
+  font-family:var(--font-cond);font-size:13px;font-weight:800;
+  letter-spacing:.1em;color:var(--red);flex-shrink:0;
+  width:24px;margin-top:2px;
+}
+.why-bullet h4{font-size:15px;font-weight:600;color:var(--white);margin-bottom:5px}
+.why-bullet p{font-size:14px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* ── ROLES ── */
+.roles-list{display:flex;flex-direction:column;gap:0}
+.role-item{border:1px solid var(--border);border-radius:2px;margin-bottom:10px;overflow:hidden}
+.role-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 28px;cursor:pointer;
+  background:var(--near);transition:background .2s;
+  gap:16px;
+}
+.role-header:hover{background:var(--dark)}
+.role-num{
+  font-family:var(--font-cond);font-size:12px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);flex-shrink:0;
+}
+.role-title-group{flex:1}
+.role-title{
+  font-family:var(--font-cond);font-size:20px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.03em;color:var(--white);
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.role-sub{font-size:13px;color:var(--muted);font-weight:300;font-family:var(--font);text-transform:none;letter-spacing:0}
+.role-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.role-tag{
+  font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:3px 9px;border-radius:2px;
+  background:var(--vfaint);border:1px solid var(--border);color:var(--muted);
+}
+.role-chevron{
+  font-size:18px;color:var(--faint);flex-shrink:0;
+  transition:transform .3s;
+}
+.role-item.open .role-chevron{transform:rotate(180deg)}
+.role-item.open .role-header{background:var(--dark)}
+.role-body{
+  display:none;padding:0 28px 28px;background:var(--dark);
+  border-top:1px solid var(--border);
+}
+.role-item.open .role-body{display:block}
+.role-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:24px}
+.role-col h4{
+  font-family:var(--font-cond);font-size:13px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:14px;
+}
+.role-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.role-col ul li{
+  font-size:14px;color:var(--muted);line-height:1.55;
+  display:flex;gap:10px;font-weight:300;
+}
+.role-col ul li::before{content:'—';color:var(--red);flex-shrink:0;font-weight:700}
+.or-plan{
+  margin-top:24px;padding-top:20px;border-top:1px solid var(--border);
+}
+.or-plan h4{
+  font-family:var(--font-cond);font-size:13px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--or);margin-bottom:12px;
+}
+.or-books{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.or-book{
+  background:rgba(212,43,43,.08);border:1px solid rgba(212,43,43,.2);
+  border-radius:2px;padding:12px 14px;
+  text-decoration:none;transition:border-color .2s,background .2s;
+  display:block;
+}
+.or-book:hover{border-color:var(--or);background:rgba(212,43,43,.14)}
+.or-book-type{
+  font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--or);margin-bottom:6px;
+}
+.or-book-title{font-size:12px;font-weight:600;color:var(--white);line-height:1.4;margin-bottom:4px}
+.or-book-author{font-size:11px;color:var(--faint);font-weight:300}
+
+/* ── LEARNING PLAN ── */
+.lp-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:36px}
+.lp-tab{
+  font-family:var(--font-cond);font-size:13px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:12px 22px;cursor:pointer;color:var(--faint);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .2s,border-color .2s;
+  background:none;border-top:none;border-left:none;border-right:none;
+}
+.lp-tab:hover{color:var(--white)}
+.lp-tab.active{color:var(--white);border-bottom-color:var(--red)}
+.lp-panel{display:none}
+.lp-panel.active{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lp-card{
+  background:var(--near);border:1px solid var(--border);
+  border-radius:2px;padding:18px;
+  text-decoration:none;transition:border-color .2s,background .2s;
+  display:flex;flex-direction:column;gap:8px;
+}
+.lp-card:hover{border-color:rgba(255,255,255,.2);background:var(--dark)}
+.lp-type{
+  font-family:var(--font-cond);font-size:9px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or);
+}
+.lp-title{font-size:13px;font-weight:600;color:var(--white);line-height:1.4}
+.lp-meta{font-size:11px;color:var(--faint);font-weight:300;margin-top:auto}
+.lp-footer{
+  margin-top:24px;padding-top:20px;border-top:1px solid var(--border);
+  font-size:13px;color:var(--faint);font-style:italic;text-align:center;
+}
+
+/* ── MCP DEMO ── */
+.mcp-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:32px}
+.mcp-tab{
+  font-family:var(--font-cond);font-size:13px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:12px 20px;cursor:pointer;color:var(--faint);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  background:none;border-top:none;border-left:none;border-right:none;
+  transition:color .2s,border-color .2s;
+}
+.mcp-tab:hover{color:var(--white)}
+.mcp-tab.active{color:var(--white);border-bottom-color:var(--gold)}
+.mcp-panel{display:none}
+.mcp-panel.active{display:block}
+.chat-box{
+  background:var(--near);border:1px solid var(--border);
+  border-radius:2px;overflow:hidden;
+}
+.chat-bar{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px;background:var(--dark);border-bottom:1px solid var(--border);
+  font-family:var(--font-cond);font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--faint);
+}
+.chat-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--or-faint);border:1px solid rgba(212,43,43,.25);
+  border-radius:2px;padding:3px 9px;
+  font-size:11px;font-weight:800;color:var(--or);letter-spacing:.06em;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-body{padding:24px}
+.msg{margin-bottom:16px}
+.msg-user{text-align:right}
+.bubble{
+  display:inline-block;padding:12px 16px;
+  font-size:14px;line-height:1.55;max-width:88%;text-align:left;
+}
+.msg-user .bubble{
+  background:var(--red);color:var(--white);
+  border-radius:2px 2px 0 2px;font-weight:400;
+}
+.msg-ai .bubble{
+  background:var(--dark);border:1px solid var(--border);color:var(--off);
+  border-radius:2px 2px 2px 0;font-weight:300;
+}
+.msg-sender{
+  font-family:var(--font-cond);font-size:10px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:5px;
+}
+.chat-sources{
+  display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;
+}
+.chat-source{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(212,43,43,.08);border:1px solid rgba(212,43,43,.2);
+  border-radius:2px;padding:5px 10px;
+  font-size:11px;color:var(--or);text-decoration:none;
+  transition:background .2s;
+}
+.chat-source:hover{background:rgba(212,43,43,.16)}
+.typing{display:flex;gap:5px;align-items:center;padding:12px 16px;background:var(--dark);border:1px solid var(--border);border-radius:2px;width:fit-content}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:tdots 1.4s infinite}
+.tdot:nth-child(2){animation-delay:.2s}.tdot:nth-child(3){animation-delay:.4s}
+@keyframes tdots{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* ── ANSWERS ── */
+.answers-box{
+  background:var(--near);border:1px solid var(--border);border-radius:2px;padding:32px;
+}
+.answers-header{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;
+  padding-bottom:20px;border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.answers-badge{
+  font-family:var(--font-cond);font-size:11px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 11px;border-radius:2px;
+}
+.badge-or{background:var(--or-faint);color:var(--or);border:1px solid rgba(212,43,43,.25)}
+.badge-ai{background:var(--gold-faint);color:var(--gold);border:1px solid rgba(242,193,78,.25)}
+.badge-nd{background:rgba(74,222,128,.1);color:#4ade80;border:1px solid rgba(74,222,128,.25)}
+.answers-q{
+  font-family:var(--font-cond);font-size:22px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.02em;
+  color:var(--white);margin-bottom:24px;line-height:1.2;
+}
+.sources-row{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.source-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border);border-radius:2px;
+  padding:8px 12px;font-size:13px;color:var(--muted);
+}
+.source-n{
+  font-family:var(--font-cond);font-size:11px;font-weight:900;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--red);color:var(--white);flex-shrink:0;
+}
+.answers-body{font-size:14px;color:var(--muted);line-height:1.75;font-weight:300}
+.answers-body h4{
+  font-family:var(--font-cond);font-size:16px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.05em;
+  color:var(--white);margin:20px 0 8px;
+}
+.answers-body p{margin-bottom:12px}
+
+/* ── CTA ── */
+.cta-section{
+  background:var(--red);text-align:center;padding:80px 32px;
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'WE TURN BARRIERS INTO BREAKTHROUGHS';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--font-cond);font-size:clamp(60px,12vw,140px);
+  font-weight:900;color:rgba(0,0,0,.12);white-space:nowrap;
+  pointer-events:none;letter-spacing:-.02em;
+}
+.cta-inner{position:relative;z-index:2}
+.cta-inner h2{
+  font-family:var(--font-cond);font-size:clamp(36px,5vw,64px);
+  font-weight:900;text-transform:uppercase;letter-spacing:-.01em;
+  color:var(--white);margin-bottom:16px;line-height:1;
+}
+.cta-inner p{font-size:17px;color:rgba(255,255,255,.8);font-weight:300;margin-bottom:36px}
+.btn-w{
+  font-family:var(--font-cond);font-size:15px;font-weight:900;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--red);background:var(--white);
+  padding:14px 32px;border-radius:2px;text-decoration:none;
+  transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-w:hover{background:var(--off);transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--near);border-top:1px solid var(--border);
+  padding:36px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:none;flex-wrap:wrap;gap:16px;
+}
+.footer-brand{
+  font-family:var(--font-cond);font-size:14px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--white);
+  display:flex;align-items:center;gap:10px;
+}
+.footer-brand .m{color:var(--red)}.footer-brand .o{color:var(--or)}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{
+  font-size:12px;color:var(--faint);text-decoration:none;
+  transition:color .2s;
+}
+.footer-links a:hover{color:var(--white)}
+footer p.copy{font-size:12px;color:var(--faint)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-stats{display:grid;grid-template-columns:repeat(2,1fr)}
+  .why-stats{grid-template-columns:repeat(2,1fr)}
+  .role-cols{grid-template-columns:1fr}
+  .or-books{grid-template-columns:repeat(2,1fr)}
+  .lp-panel.active{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <span class="m">Manifest</span>
+      <span class="sep">×</span>
+      <span class="o">O'Reilly</span>
+    </a>
+    <div class="nav-links">
+      <a href="#quotes">Leadership</a>
+      <a href="#why">Why O'Reilly</a>
+      <a href="#roles">Creative Roles</a>
+      <a href="#learning-plan">Learning Plan</a>
+      <a href="#mcp">MCP Tools</a>
+      <a href="#answers">Answers</a>
+    </div>
+    <a href="https://calendly.com" target="_blank" class="nav-cta">Contact Us →</a>
+  </div>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-label">O'Reilly Learning Library — 97,000+ Expert Resources</div>
+  <div class="marquee-row">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/1-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/3-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/5-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/7-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/9-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/11-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/13-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/15-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/1-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/3-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/5-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/7-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/9-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/11-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/13-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/15-1.jpg" alt="">
+  </div>
+  <div class="marquee-row">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/17-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/19-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/21-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/23-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/25-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/27-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/29-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/31-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/17-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/19-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/21-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/23-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/25-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/27-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/29-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/31-1.jpg" alt="">
+  </div>
+  <div class="marquee-row">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/33-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/35-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/37-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/39-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/41-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/43-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/45-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/47-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/33-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/35-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/37-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/39-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/41-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/43-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/45-1.jpg" alt="">
+    <img src="https://www.coverbrowser.com/image/oreilly-books/47-1.jpg" alt="">
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-pre">Enterprise Learning Partnership</div>
+    <h1 class="hero-h">The knowledge platform<br>for teams turning<br><em>complexity</em><br>into certainty.</h1>
+    <p class="hero-body">
+      Manifest turns the hardest parts of the consumer journey into breakthrough brand moments — across creative, strategy, data intelligence, performance media, technology, and delivery. O'Reilly ensures every thinker, maker, and strategist at Manifest has the vetted expertise to lead in an AI-accelerated world, across all five offices and every discipline.
+    </p>
+    <div class="hero-ctas">
+      <a href="#learning-plan" class="btn-r">Explore the Learning Plan ↓</a>
+      <a href="#roles" class="btn-g">See Open Roles →</a>
+    </div>
+  </div>
+  <div class="hero-stats reveal">
+    <div class="stat-item">
+      <div class="stat-num">97<em>K+</em></div>
+      <div class="stat-label">Vetted resources across technology, design, marketing, data, and leadership</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2<em>K+</em></div>
+      <div class="stat-label">Live online training events and expert-led courses annually</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">940<em>+</em></div>
+      <div class="stat-label">Hands-on sandboxes and labs for practical skill building</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">92<em>%</em></div>
+      <div class="stat-label">Enterprise renewal rate — teams that start with O'Reilly don't stop</div>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERSHIP QUOTES -->
+<div class="section-wrap" id="quotes">
+  <div class="section-inner">
+    <span class="section-kicker">Leadership Perspectives</span>
+    <h2 class="section-h">Manifest Believes in<br>Growth at Every Level</h2>
+    <p class="section-sub">From the CEO to practice leads, Manifest's leadership is unified on one principle: the teams that breakthrough are the ones that never stop learning — especially when AI is changing the rules mid-game.</p>
+
+    <div class="quotes-grid">
+
+      <div class="quote-card reveal">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">We don't scare easily. As systems thinkers, inspired storytellers, and resourceful makers, we conquer complex customer journeys — but that demands we continuously sharpen every skill in our arsenal. The agencies that win the next decade will be the ones investing in their people today.</p>
+        <div class="quote-author">
+          <div class="quote-avatar" style="background:#e8412a">RS</div>
+          <div>
+            <div class="quote-name">Ross Shelleman</div>
+            <div class="quote-role">Chief Executive Officer, Manifest</div>
+          </div>
+        </div>
+        <div class="quote-orlink">
+          <strong>O'Reilly tie-in:</strong> O'Reilly's leadership, organizational strategy, and digital transformation content directly supports Manifest's mandate to pair bold creative ambition with the operational mastery to deliver it at scale — across five offices, 160+ people, and every client they serve.
+        </div>
+      </div>
+
+      <div class="quote-card reveal d1">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Strategy is the center of our approach. The right intel, leading to the right insight, leading to the right expression. But in an AI-fueled world, the definition of "right" is shifting faster than ever. Our strategists need to be ahead of those shifts, not catching up to them.</p>
+        <div class="quote-author">
+          <div class="quote-avatar" style="background:#f2c14e;color:#0a0a0a">SS</div>
+          <div>
+            <div class="quote-name">Steve Slivka</div>
+            <div class="quote-role">Partner | Chief Experience Officer, Manifest</div>
+          </div>
+        </div>
+        <div class="quote-orlink">
+          <strong>O'Reilly tie-in:</strong> O'Reilly's data intelligence, AI strategy, UX, and consumer behavior libraries give Manifest's strategists the research depth to move from insight to expression with confidence — grounded in the latest thinking, not yesterday's playbook.
+        </div>
+      </div>
+
+      <div class="quote-card reveal d2">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Ideas launch sooner, campaigns adapt on the fly, and results come faster — that's the promise we make to clients. Keeping that promise means our growth team understands the data, the technology, and the trends shaping what "faster" actually looks like in 2025 and beyond.</p>
+        <div class="quote-author">
+          <div class="quote-avatar" style="background:#d42b2b">MB</div>
+          <div>
+            <div class="quote-name">Melissa Bouma</div>
+            <div class="quote-role">Partner | Chief Growth Officer, Manifest</div>
+          </div>
+        </div>
+        <div class="quote-orlink">
+          <strong>O'Reilly tie-in:</strong> O'Reilly's performance marketing, e-commerce, SEO/AIO, data analytics, and AI augmentation content equips Manifest's growth and performance teams with the technical fluency to deliver the measurable impact clients demand.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- WHY O'REILLY -->
+<div class="section-wrap" id="why">
+  <div class="section-inner">
+    <span class="section-kicker">Why O'Reilly</span>
+    <h2 class="section-h">One Platform.<br>Measurable Results.</h2>
+
+    <div class="why-stats reveal">
+      <div class="why-stat">
+        <div class="why-num">3<em>×</em></div>
+        <div class="why-lbl">Faster skill ramp across creative, technology, and data roles</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-num">68<em>%</em></div>
+        <div class="why-lbl">Improvement in on-the-job performance among O'Reilly learners</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-num">45<em>%</em></div>
+        <div class="why-lbl">Reduction in fragmented, duplicated training spend across teams</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-num">92<em>%</em></div>
+        <div class="why-lbl">Enterprise renewal rate — year over year, companies keep coming back</div>
+      </div>
+    </div>
+
+    <div class="why-bullets reveal">
+      <div class="why-bullet">
+        <div class="why-num-sm">01</div>
+        <div>
+          <h4>AI Fluency Across Every Discipline</h4>
+          <p>Manifest's capabilities span creative, strategy, performance media, editorial, social, technology, and delivery — and AI is reshaping every single one. O'Reilly's generative AI, prompt engineering, AI augmentation, and machine learning content ensures Manifest's teams lead AI adoption rather than react to it, from the copywriter to the data intelligence analyst.</p>
+        </div>
+      </div>
+      <div class="why-bullet">
+        <div class="why-num-sm">02</div>
+        <div>
+          <h4>Data Intelligence & Analytics Depth</h4>
+          <p>Manifest's Data Intelligence practice drives decision-making across every client engagement — performance analysis, audience segmentation, journey mapping, and omnichannel dashboards. O'Reilly's data engineering, analytics, SQL, Python, and visualization libraries give Manifest's analysts the depth to bring meaning to the math, not just report the numbers.</p>
+        </div>
+      </div>
+      <div class="why-bullet">
+        <div class="why-num-sm">03</div>
+        <div>
+          <h4>Technology & Platform Expertise at Scale</h4>
+          <p>Manifest's Technology practice covers UX design, DevOps, headless architecture, e-commerce platforms, and content management systems. O'Reilly's software engineering, cloud, web development, and architecture content keeps Manifest's engineers and developers ahead of every platform shift they're advising clients to navigate.</p>
+        </div>
+      </div>
+      <div class="why-bullet">
+        <div class="why-num-sm">04</div>
+        <div>
+          <h4>Multi-Office Talent Development at Scale</h4>
+          <p>With 160+ professionals across Chicago, New York, DC, Phoenix, and Saint Joseph, Manifest needs a learning platform that travels with the talent — not one that requires a training day in every office. O'Reilly's self-paced library, live online courses, and skill assessments let every team member learn on their schedule, in their city, without leaving client work behind.</p>
+        </div>
+      </div>
+      <div class="why-bullet">
+        <div class="why-num-sm">05</div>
+        <div>
+          <h4>Retaining Restless Thinkers</h4>
+          <p>The best creative, strategy, and technology talent at independent agencies leaves when they stop growing. O'Reilly gives Manifest's people a visible, credible development path — from early-career skill building to senior leadership academies — making "I'm learning here" a reason to stay, not a reason to look elsewhere.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPEN ROLES -->
+<div class="section-wrap" id="roles">
+  <div class="section-inner">
+    <span class="section-kicker">Open Roles</span>
+    <h2 class="section-h">5 Critical Roles Manifest<br>Is Building For Now</h2>
+    <p class="section-sub">Here's how O'Reilly maps to the skills Manifest needs most — from AI-augmented creatives to data-fluent strategists and full-stack technologists.</p>
+
+    <div class="roles-list" id="roles-list">
+
+      <!-- ROLE 1 -->
+      <div class="role-item" data-role="0">
+        <div class="role-header" onclick="toggleRole(0)">
+          <span class="role-num">01 — Creative</span>
+          <div class="role-title-group">
+            <div class="role-title">AI-Augmented Creative Director <span class="role-sub">Brand & Integrated Campaigns</span></div>
+            <div class="role-tags">
+              <span class="role-tag">Generative AI</span>
+              <span class="role-tag">Brand Strategy</span>
+              <span class="role-tag">Campaign Leadership</span>
+            </div>
+          </div>
+          <span class="role-chevron">▼</span>
+        </div>
+        <div class="role-body">
+          <div class="role-cols">
+            <div class="role-col">
+              <h4>Craft & Capabilities</h4>
+              <ul>
+                <li>Brand platforms and integrated campaign concepting</li>
+                <li>AI augmentation tools — Midjourney, Firefly, DALL-E, Sora</li>
+                <li>Generative AI for ideation, concepting, and content scaling</li>
+                <li>Owned digital creative and earned activations</li>
+                <li>Cross-channel storytelling from video to social to OOH</li>
+              </ul>
+            </div>
+            <div class="role-col">
+              <h4>Key Deliverables</h4>
+              <ul>
+                <li>Lead integrated campaign concepting for Manifest's B2C, B2B, and D2C clients across CPG, healthcare, technology, and home goods verticals</li>
+                <li>Champion AI augmentation within the creative team — establishing workflows that scale creative output without diluting brand quality</li>
+                <li>Partner with Data Intelligence to ensure creative decisions are grounded in audience insight and performance measurement</li>
+                <li>Mentor mid-level creatives on AI-era craft — helping them use tools as accelerators, not replacements for original thinking</li>
+              </ul>
+            </div>
+          </div>
+          <div class="or-plan">
+            <h4>O'Reilly Learning Plan</h4>
+            <div class="or-books">
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=generative+AI+creative" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Generative AI for Creative Professionals</div>
+                <div class="or-book-author">O'Reilly Media</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=AI+design+tools+midjourney" target="_blank">
+                <div class="or-book-type">On-Demand</div>
+                <div class="or-book-title">AI Design Tools for Creative Leaders</div>
+                <div class="or-book-author">O'Reilly Learning Path</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=brand+storytelling+strategy" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Building a StoryBrand</div>
+                <div class="or-book-author">Donald Miller, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=prompt+engineering+creative" target="_blank">
+                <div class="or-book-type">Live Course</div>
+                <div class="or-book-title">Prompt Engineering for Creatives</div>
+                <div class="or-book-author">O'Reilly Live Training</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLE 2 -->
+      <div class="role-item" data-role="1">
+        <div class="role-header" onclick="toggleRole(1)">
+          <span class="role-num">02 — Data Intelligence</span>
+          <div class="role-title-group">
+            <div class="role-title">Senior Data Analyst <span class="role-sub">Performance Analysis & Audience Intelligence</span></div>
+            <div class="role-tags">
+              <span class="role-tag">Python</span>
+              <span class="role-tag">SQL</span>
+              <span class="role-tag">Analytics Engineering</span>
+            </div>
+          </div>
+          <span class="role-chevron">▼</span>
+        </div>
+        <div class="role-body">
+          <div class="role-cols">
+            <div class="role-col">
+              <h4>Tech Stack</h4>
+              <ul>
+                <li>Python, R, SQL for data analysis and modeling</li>
+                <li>Tableau, Looker, Power BI for omnichannel dashboards</li>
+                <li>Google Analytics 4, Adobe Analytics, CDPs</li>
+                <li>Audience segmentation and journey mapping tools</li>
+                <li>Marketing mix modeling and attribution frameworks</li>
+                <li>AI/ML for predictive audience modeling</li>
+              </ul>
+            </div>
+            <div class="role-col">
+              <h4>Key Deliverables</h4>
+              <ul>
+                <li>Build and maintain omnichannel performance dashboards that give Manifest clients real-time visibility into campaign effectiveness across paid, earned, and owned channels</li>
+                <li>Conduct audience research and segmentation analysis that feeds creative and strategy teams with insight grounded in objective truth — not assumption</li>
+                <li>Develop customer lifecycle and journey maps that identify the moments where consumer journeys stall, enabling Manifest's signature "shortening the journey" approach</li>
+                <li>Partner with performance media team to build measurement frameworks that tie spend to business outcomes, not just platform metrics</li>
+              </ul>
+            </div>
+          </div>
+          <div class="or-plan">
+            <h4>O'Reilly Learning Plan</h4>
+            <div class="or-books">
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=python+data+analysis+pandas" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Python for Data Analysis, 3rd Ed.</div>
+                <div class="or-book-author">Wes McKinney, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=marketing+analytics+data" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Marketing Analytics: Data-Driven Techniques</div>
+                <div class="or-book-author">Wayne Winston, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=fundamentals+data+engineering" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Fundamentals of Data Engineering</div>
+                <div class="or-book-author">Reis & Housley, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=storytelling+data+visualization" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Storytelling with Data</div>
+                <div class="or-book-author">Cole Nussbaumer Knaflic</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLE 3 -->
+      <div class="role-item" data-role="2">
+        <div class="role-header" onclick="toggleRole(2)">
+          <span class="role-num">03 — Technology</span>
+          <div class="role-title-group">
+            <div class="role-title">Full-Stack Engineer <span class="role-sub">Headless Architecture & Experience Platforms</span></div>
+            <div class="role-tags">
+              <span class="role-tag">React</span>
+              <span class="role-tag">Node.js</span>
+              <span class="role-tag">Headless CMS</span>
+            </div>
+          </div>
+          <span class="role-chevron">▼</span>
+        </div>
+        <div class="role-body">
+          <div class="role-cols">
+            <div class="role-col">
+              <h4>Tech Stack</h4>
+              <ul>
+                <li>React, Next.js, TypeScript for front-end development</li>
+                <li>Node.js, GraphQL, REST APIs for back-end services</li>
+                <li>Headless CMS: Contentful, Sanity, Storyblok</li>
+                <li>E-commerce: Shopify Plus, Commercetools, Salesforce CC</li>
+                <li>DevOps: AWS/GCP, Docker, CI/CD pipelines</li>
+                <li>AI integration: OpenAI APIs, content personalization engines</li>
+              </ul>
+            </div>
+            <div class="role-col">
+              <h4>Key Deliverables</h4>
+              <ul>
+                <li>Design and build headless digital experiences for Manifest clients — content-driven sites, e-commerce platforms, and campaign landing experiences that perform at the intersection of brand and commerce</li>
+                <li>Architect scalable CMS and e-commerce platform migrations that reduce time-to-market and enable non-technical teams to iterate on content without engineering bottlenecks</li>
+                <li>Integrate AI-powered personalization, search, and content recommendation layers that accelerate consumer journeys toward conversion</li>
+                <li>Collaborate directly with UX strategists and creative teams to ensure technical architecture enables — never constrains — the brand vision</li>
+              </ul>
+            </div>
+          </div>
+          <div class="or-plan">
+            <h4>O'Reilly Learning Plan</h4>
+            <div class="or-books">
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=learning+react+next.js" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Learning React, 2nd Ed.</div>
+                <div class="or-book-author">Alex Banks, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=headless+commerce+architecture" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Headless Commerce Architecture</div>
+                <div class="or-book-author">O'Reilly Media</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=AI+integration+web+applications" target="_blank">
+                <div class="or-book-type">On-Demand</div>
+                <div class="or-book-title">Building AI-Powered Web Applications</div>
+                <div class="or-book-author">O'Reilly Learning Path</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=devops+cloud+aws+gcp" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">DevOps Handbook, 2nd Ed.</div>
+                <div class="or-book-author">Gene Kim, O'Reilly</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLE 4 -->
+      <div class="role-item" data-role="3">
+        <div class="role-header" onclick="toggleRole(3)">
+          <span class="role-num">04 — Performance Media</span>
+          <div class="role-title-group">
+            <div class="role-title">Paid Media Strategist <span class="role-sub">Omnichannel & Programmatic</span></div>
+            <div class="role-tags">
+              <span class="role-tag">Paid Search</span>
+              <span class="role-tag">Programmatic</span>
+              <span class="role-tag">Retail Media</span>
+            </div>
+          </div>
+          <span class="role-chevron">▼</span>
+        </div>
+        <div class="role-body">
+          <div class="role-cols">
+            <div class="role-col">
+              <h4>Platform Stack</h4>
+              <ul>
+                <li>Google Ads, Meta, LinkedIn, TikTok, Pinterest</li>
+                <li>Programmatic: The Trade Desk, DV360, Amazon DSP</li>
+                <li>Retail media: Amazon Ads, Instacart, Walmart Connect</li>
+                <li>SEO, GEO (generative engine optimization), SEM</li>
+                <li>Email marketing platforms: Klaviyo, Salesforce MC, HubSpot</li>
+                <li>Measurement: GA4, MMM, multi-touch attribution models</li>
+              </ul>
+            </div>
+            <div class="role-col">
+              <h4>Key Deliverables</h4>
+              <ul>
+                <li>Develop and execute omnichannel media strategies that close the gap between brand awareness and performance conversion for Manifest's clients across CPG, retail, and home goods</li>
+                <li>Build bespoke measurement frameworks — not borrowed ones — that connect media spend to business outcomes the CFO actually cares about</li>
+                <li>Stay ahead of AI-driven platform changes: automated bidding, generative ad creative, GEO, and AI-powered audience targeting that's rewriting the rules of paid media</li>
+                <li>Partner with editorial and social teams to ensure paid distribution amplifies organic content at the moments it matters most in the consumer journey</li>
+              </ul>
+            </div>
+          </div>
+          <div class="or-plan">
+            <h4>O'Reilly Learning Plan</h4>
+            <div class="or-books">
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=digital+marketing+analytics+data" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Digital Marketing Analytics</div>
+                <div class="or-book-author">Chuck Hemann, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=programmatic+advertising+guide" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Programmatic Advertising: The Definitive Guide</div>
+                <div class="or-book-author">Oliver Busch, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=AI+marketing+automation" target="_blank">
+                <div class="or-book-type">On-Demand</div>
+                <div class="or-book-title">AI-Powered Marketing Automation</div>
+                <div class="or-book-author">O'Reilly Learning Path</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=SEO+AIO+search+generative" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">SEO in the Age of AI</div>
+                <div class="or-book-author">O'Reilly Media — 2025</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLE 5 -->
+      <div class="role-item" data-role="4">
+        <div class="role-header" onclick="toggleRole(4)">
+          <span class="role-num">05 — Strategy</span>
+          <div class="role-title-group">
+            <div class="role-title">Brand & Content Strategist <span class="role-sub">Integrated Communications & UX Strategy</span></div>
+            <div class="role-tags">
+              <span class="role-tag">Brand Strategy</span>
+              <span class="role-tag">UX Research</span>
+              <span class="role-tag">Content Strategy</span>
+            </div>
+          </div>
+          <span class="role-chevron">▼</span>
+        </div>
+        <div class="role-body">
+          <div class="role-cols">
+            <div class="role-col">
+              <h4>Craft & Capabilities</h4>
+              <ul>
+                <li>Brand and creative strategy development</li>
+                <li>Integrated communications planning and channel strategy</li>
+                <li>UX strategy, user research, and experience design</li>
+                <li>Content strategy and editorial planning across channels</li>
+                <li>Social and influencer strategy frameworks</li>
+                <li>AI-assisted research, synthesis, and ideation workflows</li>
+              </ul>
+            </div>
+            <div class="role-col">
+              <h4>Key Deliverables</h4>
+              <ul>
+                <li>Develop brand strategy platforms and positioning that give Manifest clients a distinctive and defensible point of view in their category — connecting brand truth to consumer truth</li>
+                <li>Lead integrated communications planning that ensures creative, media, editorial, and social all ladder to a single coherent strategy — not five parallel tracks</li>
+                <li>Apply UX strategy and journey mapping to identify the friction points in consumer experience that Manifest is known for resolving — turning stalled journeys into breakthroughs</li>
+                <li>Champion AI-assisted strategy workflows — using generative tools for research synthesis, audience modeling, and concept pressure-testing without losing the human strategic instinct</li>
+              </ul>
+            </div>
+          </div>
+          <div class="or-plan">
+            <h4>O'Reilly Learning Plan</h4>
+            <div class="or-books">
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=UX+strategy+research" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">UX Strategy, 2nd Ed.</div>
+                <div class="or-book-author">Jaime Levy, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=content+strategy+web" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Content Strategy for the Web, 2nd Ed.</div>
+                <div class="or-book-author">Kristina Halvorson, O'Reilly</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=ai+strategy+business+transformation" target="_blank">
+                <div class="or-book-type">On-Demand</div>
+                <div class="or-book-title">AI Strategy for Business Leaders</div>
+                <div class="or-book-author">O'Reilly Superstream Series</div>
+              </a>
+              <a class="or-book" href="https://learning.oreilly.com/search/?q=good+strategy+bad+strategy+rumelt" target="_blank">
+                <div class="or-book-type">Book</div>
+                <div class="or-book-title">Good Strategy / Bad Strategy</div>
+                <div class="or-book-author">Richard Rumelt, O'Reilly</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LEARNING PLAN -->
+<div class="section-wrap" id="learning-plan">
+  <div class="section-inner">
+    <span class="section-kicker">Sample Learning Plan</span>
+    <h2 class="section-h">Featured Role: AI-Augmented<br><em style="color:var(--gold);font-style:italic">Creative Director</em></h2>
+    <p class="section-sub">A curated O'Reilly path from generative AI fundamentals to leading AI-augmented creative teams — built for Manifest's brand-first, performance-accountable creative culture.</p>
+
+    <div class="lp-tabs">
+      <button class="lp-tab active" onclick="switchTab('all')">All Resources</button>
+      <button class="lp-tab" onclick="switchTab('books')">Books</button>
+      <button class="lp-tab" onclick="switchTab('ondemand')">On-Demand</button>
+      <button class="lp-tab" onclick="switchTab('live')">Live Courses</button>
+      <button class="lp-tab" onclick="switchTab('conf')">Conferences</button>
+    </div>
+
+    <div class="lp-panel active" id="tab-all">
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=generative+AI+creative" target="_blank"><div class="lp-type">Book</div><div class="lp-title">Generative AI for Creative Professionals</div><div class="lp-meta">O'Reilly Media — 2025, Early Access</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=prompt+engineering+creative+design" target="_blank"><div class="lp-type">Book</div><div class="lp-title">Prompt Engineering for Designers & Creatives</div><div class="lp-meta">O'Reilly Learning Path</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=AI+design+visual+midjourney+firefly" target="_blank"><div class="lp-type">On-Demand</div><div class="lp-title">AI Visual Tools: Midjourney, Firefly & Beyond</div><div class="lp-meta">O'Reilly Emerging Creative Tech Series</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=generative+AI+marketing+brand" target="_blank"><div class="lp-type">Live Course</div><div class="lp-title">Generative AI for Brand & Marketing Leaders</div><div class="lp-meta">O'Reilly Live Online Training — Monthly</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=brand+storytelling+content+strategy" target="_blank"><div class="lp-type">Book</div><div class="lp-title">Content Chemistry: An Illustrated Handbook</div><div class="lp-meta">Andy Crestodina, O'Reilly</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=creative+leadership+management" target="_blank"><div class="lp-type">Book</div><div class="lp-title">The Creative Habit</div><div class="lp-meta">Twyla Tharp — O'Reilly Business Library</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=AI+ethics+responsible+creative" target="_blank"><div class="lp-type">On-Demand</div><div class="lp-title">Responsible AI in Creative & Marketing</div><div class="lp-meta">O'Reilly Skill Plan — AI Ethics</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com" target="_blank"><div class="lp-type">Conference</div><div class="lp-title">O'Reilly AI & Data Conference 2026</div><div class="lp-meta">Full access included with enterprise license</div></a>
+    </div>
+    <div class="lp-panel" id="tab-books">
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=generative+AI+creative" target="_blank"><div class="lp-type">Book</div><div class="lp-title">Generative AI for Creative Professionals</div><div class="lp-meta">O'Reilly Media — Early Access 2025</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=building+brand+storytelling" target="_blank"><div class="lp-type">Book</div><div class="lp-title">Building a StoryBrand</div><div class="lp-meta">Donald Miller — O'Reilly</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=good+strategy+bad+strategy" target="_blank"><div class="lp-type">Book</div><div class="lp-title">Good Strategy / Bad Strategy</div><div class="lp-meta">Richard Rumelt — O'Reilly</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=creative+confidence+IDEO" target="_blank"><div class="lp-type">Book</div><div class="lp-title">Creative Confidence</div><div class="lp-meta">Tom & David Kelley — O'Reilly</div></a>
+    </div>
+    <div class="lp-panel" id="tab-ondemand">
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=AI+visual+tools+creative" target="_blank"><div class="lp-type">On-Demand</div><div class="lp-title">AI Visual Tools for Creative Teams</div><div class="lp-meta">O'Reilly Emerging Tech Series</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=prompt+engineering+design" target="_blank"><div class="lp-type">On-Demand</div><div class="lp-title">Prompt Engineering for Creative Work</div><div class="lp-meta">O'Reilly AI Skill Plan</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=responsible+AI+ethics+marketing" target="_blank"><div class="lp-type">On-Demand</div><div class="lp-title">Responsible AI in Creative & Marketing</div><div class="lp-meta">O'Reilly — Ethics & Governance</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=design+systems+brand" target="_blank"><div class="lp-type">On-Demand</div><div class="lp-title">Design Systems at Scale</div><div class="lp-meta">O'Reilly UX Learning Path</div></a>
+    </div>
+    <div class="lp-panel" id="tab-live">
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=generative+AI+marketing+live" target="_blank"><div class="lp-type">Live Course</div><div class="lp-title">Generative AI for Brand & Marketing Leaders</div><div class="lp-meta">O'Reilly Live Training — Monthly</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=creative+leadership+live+training" target="_blank"><div class="lp-type">Live Course</div><div class="lp-title">The Creative Leadership Academy</div><div class="lp-meta">O'Reilly Live — Quarterly</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=AI+content+strategy+live" target="_blank"><div class="lp-type">Live Course</div><div class="lp-title">AI-Augmented Content Strategy</div><div class="lp-meta">O'Reilly Live — Bi-monthly</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com/search/?q=data+driven+creative+live" target="_blank"><div class="lp-type">Live Course</div><div class="lp-title">Data-Driven Creative: Using Analytics to Brief Better</div><div class="lp-meta">O'Reilly Live Training</div></a>
+    </div>
+    <div class="lp-panel" id="tab-conf">
+      <a class="lp-card" href="https://learning.oreilly.com" target="_blank"><div class="lp-type">Conference</div><div class="lp-title">O'Reilly AI & Data Conference 2026</div><div class="lp-meta">Full event access — enterprise license included</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com" target="_blank"><div class="lp-type">Conference</div><div class="lp-title">O'Reilly Creative AI Superstream</div><div class="lp-meta">Virtual — Quarterly, enterprise included</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com" target="_blank"><div class="lp-type">Conference</div><div class="lp-title">O'Reilly Marketing & Data Summit</div><div class="lp-meta">Annual — included with enterprise seat</div></a>
+      <a class="lp-card" href="https://learning.oreilly.com" target="_blank"><div class="lp-type">Conference</div><div class="lp-title">O'Reilly Software Architecture Superstream</div><div class="lp-meta">Virtual — Quarterly</div></a>
+    </div>
+
+    <p class="lp-footer">+1,000s more resources across creative, strategy, data, technology, and leadership on <a href="https://learning.oreilly.com" target="_blank" style="color:var(--or)">learning.oreilly.com</a></p>
+  </div>
+</div>
+
+<!-- MCP DEMO -->
+<div class="section-wrap" id="mcp">
+  <div class="section-inner">
+    <span class="section-kicker">MCP Integration</span>
+    <h2 class="section-h">O'Reilly Knowledge Inside<br>Every Thinker's Workflow</h2>
+    <p class="section-sub">O'Reilly connects via Model Context Protocol — giving Manifest's teams instant access to vetted, expert-sourced answers inside the tools they already work in, without breaking creative flow.</p>
+
+    <div class="mcp-tabs">
+      <button class="mcp-tab active" onclick="switchMcp('claude')">Claude</button>
+      <button class="mcp-tab" onclick="switchMcp('figma')">Figma / Design</button>
+      <button class="mcp-tab" onclick="switchMcp('cursor')">Cursor / VS Code</button>
+      <button class="mcp-tab" onclick="switchMcp('slack')">Slack</button>
+    </div>
+
+    <div class="mcp-panel active" id="mcp-claude">
+      <div class="chat-box">
+        <div class="chat-bar">
+          <span class="chat-badge">O'Reilly MCP</span>
+          <span class="live-dot"></span> Claude + O'Reilly — Connected
+        </div>
+        <div class="chat-body">
+          <div class="msg msg-user">
+            <div class="bubble">Our creative team is being asked to integrate AI-generated imagery into client campaigns. What's the best framework for deciding when AI augmentation adds to the work vs. when it dilutes brand quality?</div>
+          </div>
+          <div class="msg msg-ai">
+            <div class="msg-sender">O'Reilly</div>
+            <div class="bubble">Use a three-lens decision framework: (1) <strong>Craft clarity</strong> — Is this AI doing what a skilled human would do faster, or is it doing something no human could do at all? The former augments; the latter differentiates. (2) <strong>Brand fidelity</strong> — Run the output against your brand's visual vocabulary checklist before client presentation. AI tools trained on broad datasets default toward visual clichés; brand-specific LoRA fine-tuning or strict prompt guardrails prevent this. (3) <strong>Disclosure posture</strong> — Set client expectations on AI usage upfront; some categories (healthcare, financial services, CPG) have higher reputational exposure if AI provenance becomes a story. Establish a "human in the final loop" policy for anything that runs publicly.</div>
+            <div class="chat-sources">
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=generative+AI+creative" target="_blank">📚 Generative AI for Creative Professionals — O'Reilly</a>
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=AI+ethics+responsible+design" target="_blank">📚 Responsible AI in Creative Work — O'Reilly</a>
+            </div>
+          </div>
+          <div class="msg msg-user">
+            <div class="bubble">How should Manifest structure an AI learning program for 160 people across five different offices and eight practice disciplines?</div>
+          </div>
+          <div class="msg msg-ai">
+            <div class="msg-sender">O'Reilly</div>
+            <div class="typing"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mcp-panel" id="mcp-figma">
+      <div class="chat-box">
+        <div class="chat-bar">
+          <span class="chat-badge">O'Reilly MCP</span>
+          <span class="live-dot"></span> Figma + O'Reilly — Connected
+        </div>
+        <div class="chat-body">
+          <div class="msg msg-user">
+            <div class="bubble">I'm building a design system for a CPG client that needs to work across their DTC website, retail media banners, social, and in-store digital. What's the right component architecture?</div>
+          </div>
+          <div class="msg msg-ai">
+            <div class="msg-sender">O'Reilly</div>
+            <div class="bubble">Use a <strong>Token-Component-Pattern</strong> hierarchy in Figma: Design tokens (brand colors, type scale, spacing, motion) sit at the base and feed all downstream components. Build atomic components (button, card, input, badge) that are format-agnostic, then compose them into pattern templates per channel — web page layouts, banner ad frames (IAB standards), social safe zones, and DOOH aspect ratios. Use Figma Variables to manage the token layer so the design system adapts to dark/light, seasonal, and sub-brand variants without duplicating components. Maintain a "channel constraint library" — each format's hard limits (banner: 150KB, social: 1080×1080 safe area) as annotations in the pattern templates.</div>
+            <div class="chat-sources">
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=design+systems+figma+tokens" target="_blank">📚 Design Systems — Alla Kholmatova, O'Reilly</a>
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=atomic+design+brad+frost" target="_blank">📚 Atomic Design — Brad Frost, O'Reilly</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mcp-panel" id="mcp-cursor">
+      <div class="chat-box">
+        <div class="chat-bar">
+          <span class="chat-badge">O'Reilly MCP</span>
+          <span class="live-dot"></span> Cursor + O'Reilly — Connected
+        </div>
+        <div class="chat-body">
+          <div class="msg msg-user">
+            <div class="bubble">Write a Next.js API route that fetches personalized content from Contentful based on user segment data from a CDP cookie.</div>
+          </div>
+          <div class="msg msg-ai">
+            <div class="msg-sender">O'Reilly</div>
+            <div class="bubble" style="font-family:monospace;font-size:12px;white-space:pre-wrap">// pages/api/personalized-content.ts
+import { createClient } from 'contentful';
+import type { NextApiRequest, NextApiResponse } from 'next';
+
+const client = createClient({
+  space: process.env.CONTENTFUL_SPACE_ID!,
+  accessToken: process.env.CONTENTFUL_ACCESS_TOKEN!,
+});
+
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse
+) {
+  const segment = req.cookies['cdp_segment'] ?? 'default';
+
+  const entries = await client.getEntries({
+    content_type: 'campaignBlock',
+    'fields.targetSegments[in]': segment,
+    limit: 3,
+    order: '-sys.createdAt',
+  });
+
+  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
+  res.status(200).json({ items: entries.items, segment });
+}</div>
+            <div class="chat-sources">
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=next.js+contentful+headless" target="_blank">📚 Learning Next.js — O'Reilly</a>
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=headless+CMS+content+personalization" target="_blank">📚 Headless Commerce Architecture — O'Reilly</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mcp-panel" id="mcp-slack">
+      <div class="chat-box">
+        <div class="chat-bar">
+          <span class="chat-badge">O'Reilly MCP</span>
+          <span class="live-dot"></span> #manifest-strategy · Slack + O'Reilly — Connected
+        </div>
+        <div class="chat-body">
+          <div class="msg msg-user">
+            <div class="bubble">@oreilly what's the most effective way to structure a consumer journey map that identifies where our clients are losing people in the middle of the funnel?</div>
+          </div>
+          <div class="msg msg-ai">
+            <div class="msg-sender">O'Reilly</div>
+            <div class="bubble">Use a <strong>Jobs-to-be-Done journey map</strong> rather than a traditional funnel: map the journey around the consumer's goal (the "job"), not the brand's conversion stages. For mid-funnel drop-off specifically, focus on three zones: (1) <strong>Consideration friction</strong> — What's making the consumer pause? Missing information, trust gaps, or competitive alternatives? Surface this via session replay analysis and exit surveys. (2) <strong>Intent signal mapping</strong> — Identify behavioral signals (content depth, comparison actions, return visits) that predict conversion readiness, then design content to serve each signal state. (3) <strong>Micro-conversion architecture</strong> — Build low-commitment checkpoints (save, wishlist, email capture) that keep consumers in relationship when they're not ready to purchase. Mid-funnel is about maintaining momentum, not forcing decisions.</div>
+            <div class="chat-sources">
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=jobs+to+be+done+strategy" target="_blank">📚 Competing Against Luck — Christensen, O'Reilly</a>
+              <a class="chat-source" href="https://learning.oreilly.com/search/?q=UX+strategy+journey+mapping" target="_blank">📚 UX Strategy, 2nd Ed. — Levy, O'Reilly</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANSWERS -->
+<div class="section-wrap" id="answers">
+  <div class="section-inner">
+    <span class="section-kicker">O'Reilly Answers</span>
+    <h2 class="section-h">Real Questions. Expert Answers.<br>Grounded in O'Reilly Content.</h2>
+    <p class="section-sub">When Manifest's teams are mid-brief, mid-build, or mid-campaign and need a fast, reliable answer — O'Reilly Answers delivers in seconds, fully cited, zero hallucination.</p>
+
+    <div class="answers-box reveal">
+      <div class="answers-header">
+        <span class="answers-badge badge-or">O'Reilly Answers</span>
+        <span class="answers-badge badge-ai">AI-Powered</span>
+        <span class="answers-badge badge-nd">Source-Grounded · No Hallucinations</span>
+      </div>
+      <div class="answers-q">How should Manifest structure an enterprise learning program for 160 people across five offices and eight practice disciplines — creative, strategy, data, performance, editorial, social, technology, and delivery?</div>
+      <div class="sources-row">
+        <div class="source-pill"><span class="source-n">1</span>Designing Learning Organizations — O'Reilly</div>
+        <div class="source-pill"><span class="source-n">2</span>The Leader's Guide to Corporate Training — O'Reilly</div>
+        <div class="source-pill"><span class="source-n">3</span>Learning at Scale — O'Reilly Media</div>
+      </div>
+      <div class="answers-body">
+        <h4>Start with Role Clusters, Not Org Chart</h4>
+        <p>Don't try to build one learning program for 160 people. Segment by role cluster — Creative & Editorial, Strategy & UX, Data & Analytics, Technology & DevOps, Performance Media, and Leadership & Operations. Each cluster gets a curated O'Reilly Learning Path with a shared "all-agency" AI fluency foundation and discipline-specific depth layers. O'Reilly's Skill Plans allow HR to assign paths by job role automatically.</p>
+
+        <h4>Anchor on a Shared AI Fluency Baseline</h4>
+        <p>The one thing every Manifest employee shares — from copywriter to developer to account director — is the need to understand how AI is changing their work. Build a mandatory 4-week "AI Foundations for Agency Professionals" cohort using O'Reilly's generative AI content, live sessions, and sandboxes. This creates shared language across disciplines and signals organizational commitment to development.</p>
+
+        <h4>Use O'Reilly's Live Events for Cross-Office Cohorts</h4>
+        <p>For a five-office agency, asynchronous learning risks becoming invisible. Use O'Reilly's monthly live online training events to run quarterly cohorts — strategists from Chicago and DC in the same session, developers from New York and Phoenix in another. This builds cross-office relationships while building skills, compounding the value of the learning investment.</p>
+
+        <h4>Measure What HR Cares About</h4>
+        <p>O'Reilly's analytics dashboard gives Heather's team completion rates, skill assessment scores, and time-invested data by team and location — the inputs needed to build a quarterly "learning health" report that ties development investment to retention and internal mobility metrics.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-inner">
+    <h2>Ready to Turn Learning<br>Into a Breakthrough?</h2>
+    <p>Let's build a custom O'Reilly learning plan for Manifest's 160+ thinkers, makers, and storytellers.</p>
+    <a href="https://calendly.com" target="_blank" class="btn-w">Schedule a Conversation →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="m">Manifest</span>
+    <span style="color:rgba(255,255,255,.2);font-weight:300">×</span>
+    <span class="o">O'Reilly</span>
+  </div>
+  <div class="footer-links">
+    <a href="https://manifest.com" target="_blank">manifest.com</a>
+    <a href="https://learning.oreilly.com" target="_blank">learning.oreilly.com</a>
+    <a href="#why">Why O'Reilly</a>
+    <a href="#roles">Roles</a>
+    <a href="#learning-plan">Learning Plan</a>
+    <a href="https://calendly.com" target="_blank">Contact</a>
+  </div>
+  <p class="copy">© 2025 O'Reilly Media, Inc. Enterprise Learning Partnership — prepared for Heather Jagher, VP Human Resources, Manifest.</p>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = scrollY > 10 ? '0 4px 24px rgba(0,0,0,.5)' : '';
+});
+
+// Role expand/collapse
+function toggleRole(idx) {
+  const items = document.querySelectorAll('.role-item');
+  items[idx].classList.toggle('open');
+}
+
+// Learning plan tabs
+function switchTab(name) {
+  document.querySelectorAll('.lp-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.lp-panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// MCP tabs
+function switchMcp(name) {
+  document.querySelectorAll('.mcp-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.mcp-panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('mcp-' + name).classList.add('active');
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
